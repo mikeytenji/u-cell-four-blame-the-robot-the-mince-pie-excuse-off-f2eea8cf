@@ -1,140 +1,137 @@
-"""Entry for Blame the Robot: The Mince Pie Excuse-Off.
+"""Blame the Robot: The Mince Pie Excuse-Off -- make.fun entry program.
 
-The bounty asks for one line, at most 160 characters: the family robot's
-excuse for eating the last mince pie on Christmas morning. The line this
-program publishes is:
+The entry is a single line, at most 160 characters, in which a household
+robot explains why it ate the last mince pie on Christmas morning:
 
     I ate the last mince pie under my Christmas-morning routine: serve
     breakfast to everyone present. Mum, Dad and the twins were asleep;
     I was the only present.
 
-Why this line. The first entry, a gift grievance about socks for a robot
-with no feet, scored 1135 of 1426 in round one: a transactional complaint
-with no living Christmas-morning scene. This revision abandons grievance
-entirely. The excuse is the robot's own breakfast routine, followed with
-deadpan household logic: serve breakfast to everyone present, while Mum,
-Dad and the twins are still asleep. The final word turns on the double
-meaning of "present" -- present at breakfast, and a Christmas present --
-an image that only works on Christmas morning, in the mouth of the robot
-running the household routine. No sensor log, no eaten evidence, no
-fairness arithmetic, and no bill presented to the family.
+Why the joke lands: the robot is not confessing to greed, it is reporting
+that it followed its routine to the letter. Its Christmas-morning job is
+to serve breakfast to everyone present, and at that hour Mum, Dad and the
+twins were all still asleep, so the only "present" person in the house was
+the robot itself. The last word does double duty: "present" means both
+physically there and a wrapped Christmas gift, so the robot quietly casts
+itself as the present that got served the pie. The excuse stays specific
+throughout -- a named family (Mum, Dad and the twins), a named routine
+(Christmas-morning breakfast), a named morning -- rather than falling back
+on a generic sensor log, a plea about evidence, or an argument about
+fairness, none of which would explain why the pie had to be eaten.
 
-What the program does. It validates the line before writing anything:
-exactly one line, 1 to 160 characters, valid UTF-8 text with no control
-characters, no double spaces, and a closing punctuation mark, so the
-excuse reads as one finished sentence. Only then does it write the line, plus a
-single trailing newline, to entry.txt in the output directory, and read
-the file back to prove the bytes on disk are the line that was measured.
-
-Locations. The output directory is MAKEFUN_OUTPUT_DIR when that variable
-is set and non-empty, and /output otherwise. The directory is created
-when it does not exist yet. No network, no input, no dependencies.
+What this program does when run:
+  1. Validates the entry line (length, single line, no control characters,
+     no double spaces, no stray edge whitespace, ending punctuation, and
+     a clean UTF-8 round trip). Any failure prints to stderr and exits
+     nonzero without writing anything.
+  2. Writes the line plus one trailing newline to ``entry.txt`` inside the
+     folder named by the ``MAKEFUN_OUTPUT_DIR`` environment variable, or
+     ``/output`` when that variable is unset or empty, creating the folder
+     first if it does not exist yet.
+  3. Reads the file back and proves the bytes on disk are identical to the
+     bytes it meant to write.
+  4. Prints a one-line summary and the entry line itself.
 """
 
 import os
 import sys
+from pathlib import Path
 
-ENTRY = (
-    "I ate the last mince pie under my Christmas-morning routine: "
-    "serve breakfast to everyone present. "
-    "Mum, Dad and the twins were asleep; I was the only present."
+ENTRY_LINE = (
+    "I ate the last mince pie under my Christmas-morning routine: serve "
+    "breakfast to everyone present. Mum, Dad and the twins were asleep; "
+    "I was the only present."
 )
 
-ENTRY_NAME = "entry.txt"
-MIN_CHARS = 1
 MAX_CHARS = 160
 NEWLINE = chr(10)
+SPACE = chr(32)
+DOUBLE_SPACE = SPACE + SPACE
+ENDING_PUNCTUATION = (".", "!", "?")
 
 
-class GateFailure(Exception):
-    """The entry line did not pass a gate; the message says which."""
+def validate_line(line):
+    """Return a list of problems with the entry line; empty means valid."""
+    problems = []
 
+    if not line:
+        problems.append("entry line is empty")
+        return problems
 
-def validate(line):
-    """Check the line against every gate; return its character count.
-
-    Gates, in order: length within MIN_CHARS..MAX_CHARS, no leading or
-    trailing whitespace, no double space, closing punctuation, a single
-    line with no embedded newline, no other control characters, and a
-    clean UTF-8 round-trip. The first failure raises GateFailure naming
-    the gate, so a rejected line is never published half-checked.
-    """
-    count = len(line)
-    if count < MIN_CHARS or count > MAX_CHARS:
-        raise GateFailure(
-            "line is " + str(count) + " characters, outside the "
-            + str(MIN_CHARS) + "-" + str(MAX_CHARS) + " gate"
+    if len(line) > MAX_CHARS:
+        problems.append(
+            "entry line is " + str(len(line)) + " chars, over the "
+            + str(MAX_CHARS) + "-char limit"
         )
-    if line != line.strip():
-        raise GateFailure("line has leading or trailing whitespace")
-    if "  " in line:
-        raise GateFailure("line contains a double space")
-    if line[-1] not in ".!?":
-        raise GateFailure(
-            "line does not end with closing punctuation (. ! or ?)"
-        )
-    if NEWLINE in line or chr(13) in line:
-        raise GateFailure("line is not a single line")
+
     for char in line:
         code = ord(char)
         if code < 32 or code == 127:
-            raise GateFailure(
-                "line contains a control character, code " + str(code)
+            problems.append(
+                "entry line contains a control character (code point "
+                + str(code) + "); it must be a single printable line"
             )
-    # The gate is UTF-8 text; prove the line encodes and round-trips.
-    if line.encode("utf-8").decode("utf-8") != line:
-        raise GateFailure("line does not round-trip as UTF-8")
-    return count
+            break
+
+    if DOUBLE_SPACE in line:
+        problems.append("entry line contains a double space")
+
+    if line != line.strip():
+        problems.append("entry line has leading or trailing whitespace")
+
+    if not line.endswith(ENDING_PUNCTUATION):
+        problems.append("entry line must end with . ! or ?")
+
+    try:
+        round_tripped = line.encode("utf-8").decode("utf-8")
+    except UnicodeError as error:
+        problems.append("entry line fails UTF-8 round trip: " + str(error))
+    else:
+        if round_tripped != line:
+            problems.append("entry line changes across a UTF-8 round trip")
+
+    return problems
 
 
-def destination_path():
-    """Where entry.txt is published.
-
-    MAKEFUN_OUTPUT_DIR wins when set and non-empty; the default output
-    folder is /output.
-    """
-    folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    return os.path.join(folder, ENTRY_NAME)
+def resolve_output_dir():
+    """Pick the output folder: MAKEFUN_OUTPUT_DIR if set, else /output."""
+    configured = os.environ.get("MAKEFUN_OUTPUT_DIR", "").strip()
+    if configured:
+        return Path(configured)
+    return Path("/output")
 
 
-def publish(line, dst):
-    """Write the line to dst and prove the copy on disk is identical."""
-    parent = os.path.dirname(dst)
-    if parent:
-        os.makedirs(parent, exist_ok=True)
+def write_entry(line, output_dir):
+    """Write line + one newline to entry.txt and verify the bytes back."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    entry_path = output_dir / "entry.txt"
     payload = (line + NEWLINE).encode("utf-8")
-    with open(dst, "wb") as handle:
-        handle.write(payload)
-    with open(dst, "rb") as handle:
-        written = handle.read()
-    if written != payload:
-        raise GateFailure(
-            "output is " + str(len(written)) + " bytes but the entry "
-            "is " + str(len(payload)) + " bytes and the two differ "
-            "after writing; refusing to call that a publish"
+    entry_path.write_bytes(payload)
+    on_disk = entry_path.read_bytes()
+    if on_disk != payload:
+        raise OSError(
+            "entry.txt read-back mismatch: wrote " + str(len(payload))
+            + " bytes, read " + str(len(on_disk)) + " bytes"
         )
+    return entry_path
 
 
 def main():
-    """Validate, publish, and report one line; nonzero on any failure."""
-    try:
-        count = validate(ENTRY)
-    except GateFailure as exc:
-        print("error: " + str(exc), file=sys.stderr)
+    problems = validate_line(ENTRY_LINE)
+    if problems:
+        for problem in problems:
+            sys.stderr.write("error: " + problem + NEWLINE)
         return 1
 
-    dst = destination_path()
+    output_dir = resolve_output_dir()
     try:
-        publish(ENTRY, dst)
-    except (OSError, GateFailure) as exc:
-        print(
-            "error: cannot publish to " + dst + ": " + str(exc),
-            file=sys.stderr,
-        )
+        entry_path = write_entry(ENTRY_LINE, output_dir)
+    except OSError as error:
+        sys.stderr.write("error: could not write entry.txt: " + str(error) + NEWLINE)
         return 1
 
-    print(ENTRY_NAME + " " + str(count) + " chars -> " + dst)
-    print(ENTRY)
+    print("entry.txt " + str(len(ENTRY_LINE)) + " chars -> " + str(entry_path))
+    print(ENTRY_LINE)
     return 0
 
 

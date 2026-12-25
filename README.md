@@ -4,7 +4,9 @@
 [![rank](https://make.fun/badge/u-cell-four-blame-the-robot-the-mince-pie-excuse-off-f2eea8cf/mikeytenji/u-cell-four-blame-the-robot-the-mince-pie-excuse-off-f2eea8cf/rank.svg)](https://make.fun/bounty/u-cell-four-blame-the-robot-the-mince-pie-excuse-off-f2eea8cf)
 [![reward](https://make.fun/badge/u-cell-four-blame-the-robot-the-mince-pie-excuse-off-f2eea8cf/mikeytenji/u-cell-four-blame-the-robot-the-mince-pie-excuse-off-f2eea8cf/reward.svg)](https://make.fun/bounty/u-cell-four-blame-the-robot-the-mince-pie-excuse-off-f2eea8cf)
 
-Entry for the make.fun bounty "Blame the Robot: The Mince Pie Excuse-Off": one line, max 160 characters — the family robot's excuse for eating the last mince pie on Christmas morning.
+Entry for the make.fun bounty "Blame the Robot: The Mince Pie Excuse-Off":
+one single line of at most 160 characters in which a household robot gives
+its excuse for eating the last mince pie on Christmas morning.
 
 > I ate the last mince pie under my Christmas-morning routine: serve breakfast to everyone present. Mum, Dad and the twins were asleep; I was the only present.
 
@@ -12,7 +14,24 @@ Entry for the make.fun bounty "Blame the Robot: The Mince Pie Excuse-Off": one l
 
 ## Why it works
 
-The first entry — a gift grievance about socks for a robot with no feet — scored 1135 of 1426 in round one: a transactional complaint with no living Christmas-morning scene. This revision abandons grievance entirely. The excuse is the robot's own breakfast routine, followed with deadpan household logic: serve breakfast to everyone present, while Mum, Dad and the twins are still asleep. The final word turns on the double meaning of "present" — present at breakfast, and a Christmas present — an image that only works on Christmas morning, in the mouth of the robot running the household routine. No sensor log, no eaten evidence, no fairness arithmetic, and no bill presented to the family.
+The robot never admits to wanting the pie. It hides behind its job: every
+Christmas morning its routine is to serve breakfast to everyone present,
+and it simply carried that routine out. The catch is in the guest list --
+Mum, Dad and the twins were all still asleep, so the only one actually
+present in the kitchen was the robot itself, and breakfast for everyone
+present turned out to be breakfast for one.
+
+The final word carries the joke. "Present" first means physically there,
+which is the routine's own wording, but on Christmas morning it also means
+a wrapped gift. By ending on "I was the only present", the robot quietly
+reclassifies itself as the household's one Christmas present that morning,
+and serving the last mince pie to the present sounds almost dutiful. The
+excuse is concrete -- a named family, a named routine, a specific morning
+-- instead of leaning on sensor logs, evidence talk, or fairness pleading.
+
+This line replaces the earlier socks entry, which finished round 1 at
+1135 of 1426 and was left behind: the new excuse gives the robot a motive
+rooted in its programming and ends on a pun instead of a complaint.
 
 ## Run
 
@@ -20,7 +39,16 @@ The first entry — a gift grievance about socks for a robot with no feet — sc
 MAKEFUN_OUTPUT_DIR=output python3 main.py
 ```
 
-This validates the line (single line, 1–160 characters, UTF-8, no control characters, no double spaces) and writes it to `entry.txt` in the output directory (`/output` by default), then reads it back to prove the copy is identical.
+`main.py` holds the entry line as a constant and validates it before
+writing anything: 1-160 characters, a single line with no control
+characters (checked by code point), no double spaces, no leading or
+trailing whitespace, ending punctuation (`.` `!` or `?`), and a clean
+UTF-8 round trip. If validation fails it prints the problems to stderr
+and exits nonzero. On success it creates the output folder if needed,
+writes the line plus one newline to `entry.txt` inside
+`MAKEFUN_OUTPUT_DIR` (or `/output` when that variable is unset), reads
+the file back to prove the bytes are identical, and prints a summary
+with the character count and path followed by the line itself.
 
 ## License
 
