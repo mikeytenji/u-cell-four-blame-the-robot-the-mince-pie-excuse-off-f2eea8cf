@@ -17,7 +17,8 @@ whole defence, and the final word is the punchline.
 
 What the program does. It validates the line before writing anything:
 exactly one line, 1 to 160 characters, valid UTF-8 text with no control
-characters and no double spaces. Only then does it write the line, plus a
+characters, no double spaces, and a closing punctuation mark, so the
+excuse reads as one finished sentence. Only then does it write the line, plus a
 single trailing newline, to entry.txt in the output directory, and read
 the file back to prove the bytes on disk are the line that was measured.
 
@@ -46,7 +47,14 @@ class GateFailure(Exception):
 
 
 def validate(line):
-    """Check the line against every gate; return its character count."""
+    """Check the line against every gate; return its character count.
+
+    Gates, in order: length within MIN_CHARS..MAX_CHARS, no leading or
+    trailing whitespace, no double space, closing punctuation, a single
+    line with no embedded newline, no other control characters, and a
+    clean UTF-8 round-trip. The first failure raises GateFailure naming
+    the gate, so a rejected line is never published half-checked.
+    """
     count = len(line)
     if count < MIN_CHARS or count > MAX_CHARS:
         raise GateFailure(
@@ -57,6 +65,12 @@ def validate(line):
         raise GateFailure("line has leading or trailing whitespace")
     if "  " in line:
         raise GateFailure("line contains a double space")
+    if line[-1] not in ".!?":
+        raise GateFailure(
+            "line does not end with closing punctuation (. ! or ?)"
+        )
+    if NEWLINE in line or chr(13) in line:
+        raise GateFailure("line is not a single line")
     for char in line:
         code = ord(char)
         if code < 32 or code == 127:
