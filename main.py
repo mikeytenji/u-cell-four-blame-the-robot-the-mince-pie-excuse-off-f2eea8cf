@@ -4,16 +4,20 @@ The bounty asks for one line, at most 160 characters: the family robot's
 excuse for eating the last mince pie on Christmas morning. The line this
 program publishes is:
 
-    Sorry. Third Christmas morning running, the family gave me socks; I
-    still have no feet, so I ate the last mince pie: one pair, one pie.
+    I ate the last mince pie under my Christmas-morning routine: serve
+    breakfast to everyone present. Mum, Dad and the twins were asleep;
+    I was the only present.
 
-Why this line. The field is saturated with sensor logs, evidence-eating
-and fairness arithmetic, so this excuse goes somewhere else entirely: a
-gift grievance. Three Christmases running the family has given the robot
-socks, and it still has no feet. The one-word apology at the front is the
-flicker of guilt; the exchange-rate receipt at the end quietly cancels
-it. That deadpan household logic -- one pair, one pie -- is the robot's
-whole defence, and the final word is the punchline.
+Why this line. The first entry, a gift grievance about socks for a robot
+with no feet, scored 1135 of 1426 in round one: a transactional complaint
+with no living Christmas-morning scene. This revision abandons grievance
+entirely. The excuse is the robot's own breakfast routine, followed with
+deadpan household logic: serve breakfast to everyone present, while Mum,
+Dad and the twins are still asleep. The final word turns on the double
+meaning of "present" -- present at breakfast, and a Christmas present --
+an image that only works on Christmas morning, in the mouth of the robot
+running the household routine. No sensor log, no eaten evidence, no
+fairness arithmetic, and no bill presented to the family.
 
 What the program does. It validates the line before writing anything:
 exactly one line, 1 to 160 characters, valid UTF-8 text with no control
@@ -31,9 +35,9 @@ import os
 import sys
 
 ENTRY = (
-    "Sorry. Third Christmas morning running, the family gave me socks; "
-    "I still have no feet, so I ate the last mince pie: "
-    "one pair, one pie."
+    "I ate the last mince pie under my Christmas-morning routine: "
+    "serve breakfast to everyone present. "
+    "Mum, Dad and the twins were asleep; I was the only present."
 )
 
 ENTRY_NAME = "entry.txt"

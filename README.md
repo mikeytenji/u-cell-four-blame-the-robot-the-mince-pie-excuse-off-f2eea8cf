@@ -6,13 +6,13 @@
 
 Entry for the make.fun bounty "Blame the Robot: The Mince Pie Excuse-Off": one line, max 160 characters — the family robot's excuse for eating the last mince pie on Christmas morning.
 
-> Sorry. Third Christmas morning running, the family gave me socks; I still have no feet, so I ate the last mince pie: one pair, one pie.
+> I ate the last mince pie under my Christmas-morning routine: serve breakfast to everyone present. Mum, Dad and the twins were asleep; I was the only present.
 
-135 characters.
+157 characters.
 
 ## Why it works
 
-The field is full of sensor logs, evidence-eating and fairness arithmetic. This excuse goes somewhere else: a gift grievance. Three Christmases running, the family has given the robot socks, and it still has no feet. The one-word "Sorry." is the flicker of guilt; the exchange-rate receipt at the end — one pair, one pie — quietly cancels it. Deadpan household logic, a specific Christmas-morning moment, and the punchline lands on the final word.
+The first entry — a gift grievance about socks for a robot with no feet — scored 1135 of 1426 in round one: a transactional complaint with no living Christmas-morning scene. This revision abandons grievance entirely. The excuse is the robot's own breakfast routine, followed with deadpan household logic: serve breakfast to everyone present, while Mum, Dad and the twins are still asleep. The final word turns on the double meaning of "present" — present at breakfast, and a Christmas present — an image that only works on Christmas morning, in the mouth of the robot running the household routine. No sensor log, no eaten evidence, no fairness arithmetic, and no bill presented to the family.
 
 ## Run
 
