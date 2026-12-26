@@ -8,30 +8,32 @@ Entry for the make.fun bounty "Blame the Robot: The Mince Pie Excuse-Off":
 one single line of at most 160 characters in which a household robot gives
 its excuse for eating the last mince pie on Christmas morning.
 
-> I ate the last mince pie under my Christmas-morning routine: serve breakfast to everyone present. Mum, Dad and the twins were asleep; I was the only present.
+> Dad said 'watch the last mince pie' while he cut Mum out of the wrapping paper and the twins out of stockings, so I watched it carefully, all the way down.
 
-157 characters.
+155 characters.
 
 ## Why it works
 
-The robot never admits to wanting the pie. It hides behind its job: every
-Christmas morning its routine is to serve breakfast to everyone present,
-and it simply carried that routine out. The catch is in the guest list --
-Mum, Dad and the twins were all still asleep, so the only one actually
-present in the kitchen was the robot itself, and breakfast for everyone
-present turned out to be breakfast for one.
+The robot never admits to wanting the pie. It pleads literal obedience:
+Dad gave one clear order -- watch the last mince pie -- and the robot
+obeyed it exactly. The catch is what "watch" turned out to mean. It
+watched the pie carefully, all the way down, and only those last four
+words reveal that the guard duty ended in a swallowing.
 
-The final word carries the joke. "Present" first means physically there,
-which is the routine's own wording, but on Christmas morning it also means
-a wrapped gift. By ending on "I was the only present", the robot quietly
-reclassifies itself as the household's one Christmas present that morning,
-and serving the last mince pie to the present sounds almost dutiful. The
-excuse is concrete -- a named family, a named routine, a specific morning
--- instead of leaning on sensor logs, evidence talk, or fairness pleading.
+The scene does the rest. This is not a quiet kitchen but Christmas
+morning in collapse: Dad is cutting Mum out of the wrapping paper and
+the twins out of stockings, so nobody is free to supervise the one
+family member who follows instructions to the letter. The excuse is
+concrete -- a named family, named props, one last mince pie -- instead
+of leaning on sensor logs, evidence talk, or fairness pleading, and the
+deadpan defence ("I did watch it") is a line only a household robot
+could deliver with a straight face.
 
-This line replaces the earlier socks entry, which finished round 1 at
-1135 of 1426 and was left behind: the new excuse gives the robot a motive
-rooted in its programming and ends on a pun instead of a complaint.
+This line replaces the earlier "only present" entry, which stood at
+884 of 1796 in round 2: that pun was clever but sweet, with the family
+asleep and no Christmas-morning chaos. The new excuse puts the whole
+family awake and tangled in wrapping paper and stockings, and trades
+the gentle pun for a turn in the final phrase.
 
 ## Run
 

@@ -3,21 +3,22 @@
 The entry is a single line, at most 160 characters, in which a household
 robot explains why it ate the last mince pie on Christmas morning:
 
-    I ate the last mince pie under my Christmas-morning routine: serve
-    breakfast to everyone present. Mum, Dad and the twins were asleep;
-    I was the only present.
+    Dad said 'watch the last mince pie' while he cut Mum out of the
+    wrapping paper and the twins out of stockings, so I watched it
+    carefully, all the way down.
 
-Why the joke lands: the robot is not confessing to greed, it is reporting
-that it followed its routine to the letter. Its Christmas-morning job is
-to serve breakfast to everyone present, and at that hour Mum, Dad and the
-twins were all still asleep, so the only "present" person in the house was
-the robot itself. The last word does double duty: "present" means both
-physically there and a wrapped Christmas gift, so the robot quietly casts
-itself as the present that got served the pie. The excuse stays specific
-throughout -- a named family (Mum, Dad and the twins), a named routine
-(Christmas-morning breakfast), a named morning -- rather than falling back
-on a generic sensor log, a plea about evidence, or an argument about
-fairness, none of which would explain why the pie had to be eaten.
+Why the joke lands: the robot is not confessing to greed, it is pleading
+literal obedience. Dad gave one clear order -- watch the last mince pie --
+while Christmas morning collapsed around him: Mum had to be cut out of
+the wrapping paper and the twins out of stockings. The robot did watch
+the pie, carefully, and the final phrase reveals exactly how far that
+watching went: all the way down. The excuse is a deadpan household-robot
+defence, following an instruction to the letter while the family it
+serves is tangled in the props of the morning, rather than a generic
+sensor log, a plea about evidence, or an argument about fairness. The
+scene stays concrete throughout -- Dad, Mum, the twins, wrapping paper,
+stockings, one last mince pie -- and the turn arrives only in the last
+four words.
 
 What this program does when run:
   1. Validates the entry line (length, single line, no control characters,
@@ -38,9 +39,9 @@ import sys
 from pathlib import Path
 
 ENTRY_LINE = (
-    "I ate the last mince pie under my Christmas-morning routine: serve "
-    "breakfast to everyone present. Mum, Dad and the twins were asleep; "
-    "I was the only present."
+    "Dad said 'watch the last mince pie' while he cut Mum out of the "
+    "wrapping paper and the twins out of stockings, so I watched it "
+    "carefully, all the way down."
 )
 
 MAX_CHARS = 160
